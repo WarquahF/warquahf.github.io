@@ -1,8 +1,8 @@
 /* ==========================================================================
    Warquah Faiz — premium personal portfolio
    One design language across home + notes: editorial serif display (Fraunces),
-   Inter body, Plex Mono accents. Cool sage-washed paper, near-black ink,
-   cobalt signal. Self-hosted variable fonts.
+   Inter body, Plex Mono accents. Warm paper, near-black ink,
+   vermilion signal. Self-hosted variable fonts.
    ========================================================================== */
 
 @font-face {
@@ -35,20 +35,20 @@
 }
 
 :root {
-  /* color — cool paper light system, harmonized with the sage background */
-  --bg: #f4f5f1;
-  --bg-raised: #ffffff;
-  --bg-sunken: #eceee8;
-  --line: #d2d7d0;
-  --line-strong: #bcc3ba;
-  --ink: #191b20;
-  --ink-dim: #565c54;
-  --ink-faint: #8a9188;
-  --signal: #224bea;
-  --signal-dim: #9db0f7;
-  --signal-ghost: rgba(34, 75, 234, 0.07);
+  /* color — warm paper and vermilion */
+  --bg: #f4f0e7;
+  --bg-raised: #fffdf8;
+  --bg-sunken: #ece5d9;
+  --line: #ddd4c7;
+  --line-strong: #c9bdac;
+  --ink: #211d1a;
+  --ink-dim: #625c54;
+  --ink-faint: #92887b;
+  --signal: #ad3829;
+  --signal-dim: #d28b76;
+  --signal-ghost: rgba(173, 56, 41, 0.08);
   --go: #177245;
-  --link: #191b20;
+  --link: #211d1a;
 
   /* type — self-hosted Fraunces / Inter / Plex Mono */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -92,25 +92,25 @@
 /* Optional dark studio — kept for the existing theme toggle.
    Light warm paper remains the default experience. */
 [data-theme='dark'] {
-  --bg: #101114;
-  --bg-raised: #16181d;
-  --bg-sunken: #131419;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --ink: #eceef2;
-  --ink-dim: #a2a8b0;
-  --ink-faint: #6d747e;
-  --signal: #8aa0ff;
-  --signal-dim: #42527f;
-  --signal-ghost: rgba(138, 160, 255, 0.12);
+  --bg: #171411;
+  --bg-raised: #211d19;
+  --bg-sunken: #1b1714;
+  --line: rgba(244, 237, 223, 0.12);
+  --line-strong: rgba(244, 237, 223, 0.2);
+  --ink: #f4edde;
+  --ink-dim: #b5aa99;
+  --ink-faint: #85796a;
+  --signal: #f07b61;
+  --signal-dim: #9e5546;
+  --signal-ghost: rgba(240, 123, 97, 0.14);
   --go: #4cc38a;
-  --link: #eceef2;
+  --link: #f4edde;
   color-scheme: dark;
 }
 
 [data-theme='dark'] ::selection {
-  background: #8aa0ff;
-  color: #101114;
+  background: #f07b61;
+  color: #171411;
 }
 
 * { box-sizing: border-box; }
@@ -135,7 +135,7 @@ body {
 }
 
 ::selection {
-  background: #224bea;
+  background: #ad3829;
   color: #fff;
 }
 
@@ -604,4 +604,123 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 @media (hover: none) and (pointer: coarse) {
   [data-zoom] { transform: none; opacity: 1; }
+}
+
+/* Shared Swiss editorial finish for notes and long-form pages. */
+h1, h2, h3 {
+  letter-spacing: -0.04em;
+}
+
+.nav {
+  border-bottom-color: var(--line-strong);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(16px) saturate(1.1);
+}
+
+.nav-mark-name {
+  font-size: 1.15rem;
+  letter-spacing: -0.035em;
+}
+
+.nav-links a[aria-current='page'],
+.nav-links a[data-active='true'] {
+  color: var(--signal);
+}
+
+.section {
+  background-image: linear-gradient(
+    90deg,
+    transparent calc(8.333% - 0.5px),
+    color-mix(in srgb, var(--line) 42%, transparent) 8.333%,
+    transparent calc(8.333% + 0.5px)
+  );
+}
+
+.section-inner {
+  max-width: 72rem;
+}
+
+.section-inner.container {
+  max-width: 48rem;
+}
+
+.eyebrow {
+  color: var(--ink-dim);
+  letter-spacing: 0.13em;
+}
+
+.eyebrow .path { color: var(--signal); }
+
+.eyebrow::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  background: var(--signal);
+  transform: rotate(45deg);
+}
+
+.note-list {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  border-color: var(--line-strong);
+}
+
+.note-list li { border-color: var(--line); }
+
+.note-list a {
+  gap: 1.25rem;
+  padding: 1rem 0;
+  font-size: var(--step-0);
+}
+
+.note-index,
+.note-date {
+  font-size: var(--step--2);
+  color: var(--signal);
+}
+
+.note-title { color: var(--ink); }
+
+.prose h2,
+.prose h3 {
+  margin-top: 2.4em;
+  font-family: var(--font-display);
+  font-weight: 520;
+}
+
+.prose p,
+.prose li {
+  line-height: 1.8;
+}
+
+.prose blockquote {
+  margin: 2rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid var(--signal);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+
+.prose pre {
+  border-radius: 2px;
+  background: var(--bg-sunken);
+}
+
+.footer .mega {
+  letter-spacing: -0.065em;
+}
+
+.footer-signoff { border-color: var(--line-strong); }
+
+@media (max-width: 640px) {
+  .section {
+    background-image: linear-gradient(
+      90deg,
+      transparent calc(6% - 0.5px),
+      color-mix(in srgb, var(--line) 42%, transparent) 6%,
+      transparent calc(6% + 0.5px)
+    );
+  }
+
+  .note-list a { gap: 0.7rem; }
 }
