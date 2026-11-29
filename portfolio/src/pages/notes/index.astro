@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection } from 'astro:content';
 
@@ -10,7 +9,6 @@ const notes = (await getCollection('notes')).sort(
 ---
 
 <Layout title="Notes · Warquah Faiz" description="Short dev log: what I'm building and what I'm learning, written as I go.">
-  <Nav />
   <section class="section">
     <div class="section-inner">
       <p class="eyebrow"><span class="path">/notes</span></p>

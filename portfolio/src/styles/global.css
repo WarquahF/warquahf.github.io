@@ -1,8 +1,8 @@
 /* ==========================================================================
    Warquah Faiz — premium personal portfolio
-   One design language across home + notes: editorial serif display (Fraunces),
-   Inter body, Plex Mono accents. Warm paper, near-black ink,
-   vermilion signal. Self-hosted variable fonts.
+   One design language across home + notes: Victorian editorial serif display
+   (Fraunces), Inter body, Plex Mono accents. Parchment, burgundy, antique gold.
+   Self-hosted variable fonts.
    ========================================================================== */
 
 @font-face {
@@ -35,20 +35,20 @@
 }
 
 :root {
-  /* color — warm paper and vermilion */
-  --bg: #f4f0e7;
-  --bg-raised: #fffdf8;
-  --bg-sunken: #ece5d9;
-  --line: #ddd4c7;
-  --line-strong: #c9bdac;
-  --ink: #211d1a;
-  --ink-dim: #625c54;
-  --ink-faint: #92887b;
-  --signal: #ad3829;
-  --signal-dim: #d28b76;
-  --signal-ghost: rgba(173, 56, 41, 0.08);
+  /* color — aged parchment, deep ink, burgundy, and antique gold */
+  --bg: #f1e7d5;
+  --bg-raised: #f8f0e2;
+  --bg-sunken: #e8dbc5;
+  --line: #cbb99a;
+  --line-strong: #a88e67;
+  --ink: #2d1e1b;
+  --ink-dim: #69544a;
+  --ink-faint: #99816c;
+  --signal: #702e31;
+  --signal-dim: #bd9964;
+  --signal-ghost: rgba(112, 46, 49, 0.08);
   --go: #177245;
-  --link: #211d1a;
+  --link: #702e31;
 
   /* type — self-hosted Fraunces / Inter / Plex Mono */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -92,25 +92,25 @@
 /* Optional dark studio — kept for the existing theme toggle.
    Light warm paper remains the default experience. */
 [data-theme='dark'] {
-  --bg: #171411;
-  --bg-raised: #211d19;
-  --bg-sunken: #1b1714;
-  --line: rgba(244, 237, 223, 0.12);
-  --line-strong: rgba(244, 237, 223, 0.2);
-  --ink: #f4edde;
-  --ink-dim: #b5aa99;
-  --ink-faint: #85796a;
-  --signal: #f07b61;
-  --signal-dim: #9e5546;
-  --signal-ghost: rgba(240, 123, 97, 0.14);
+  --bg: #1d1514;
+  --bg-raised: #2a1e1b;
+  --bg-sunken: #221816;
+  --line: rgba(218, 187, 135, 0.2);
+  --line-strong: rgba(218, 187, 135, 0.34);
+  --ink: #f2e5cf;
+  --ink-dim: #c2a98b;
+  --ink-faint: #8f765f;
+  --signal: #d5b274;
+  --signal-dim: #785342;
+  --signal-ghost: rgba(213, 178, 116, 0.14);
   --go: #4cc38a;
-  --link: #f4edde;
+  --link: #e4c78d;
   color-scheme: dark;
 }
 
 [data-theme='dark'] ::selection {
-  background: #f07b61;
-  color: #171411;
+  background: #d5b274;
+  color: #1d1514;
 }
 
 * { box-sizing: border-box; }
@@ -135,7 +135,7 @@ body {
 }
 
 ::selection {
-  background: #ad3829;
+  background: #702e31;
   color: #fff;
 }
 
@@ -723,4 +723,50 @@ h1, h2, h3 {
   }
 
   .note-list a { gap: 0.7rem; }
+}
+
+/* Shared Victorian editorial details for the notes and article pages. */
+:root {
+  --bg: #f1e7d5;
+  --bg-raised: #f8f0e2;
+  --bg-sunken: #e8dbc5;
+  --line: #cbb99a;
+  --line-strong: #a88e67;
+  --ink: #2d1e1b;
+  --ink-dim: #69544a;
+  --ink-faint: #99816c;
+  --signal: #702e31;
+  --signal-dim: #bd9964;
+  --signal-ghost: rgba(112, 46, 49, 0.08);
+  --link: #702e31;
+}
+
+html, body { background: #f1e7d5; }
+body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 242, 0.7), transparent 64%),
+    repeating-linear-gradient(0deg, rgba(92, 62, 41, 0.018) 0, rgba(92, 62, 41, 0.018) 1px, transparent 1px, transparent 5px);
+}
+
+.section { border-color: var(--line-strong); }
+.section-title, .prose h1, .prose h2, .prose h3, .footer .mega {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+}
+.section-title { color: var(--ink); }
+.note-list { border-top: 3px double var(--line-strong); }
+.note-list a { border-color: var(--line); }
+.note-list a:last-child { border-bottom: 1px solid var(--line); }
+.note-list a:hover { background: rgba(169, 132, 79, 0.07); }
+.note-list time, .note-list .index { color: var(--signal); }
+.prose h2, .prose h3 { border-bottom: 1px solid var(--line); }
+.prose blockquote { border-left: 3px double var(--signal-dim); }
+.prose pre { border: 1px solid var(--line); background: var(--bg-sunken); }
+.footer { border-top: 3px double var(--line-strong); background: var(--bg); }
+.footer-signoff { border-color: var(--line-strong); }
+
+@media (prefers-color-scheme: dark) {
+  /* The portfolio now uses its Victorian parchment palette consistently. */
+  :root { color-scheme: light; }
 }

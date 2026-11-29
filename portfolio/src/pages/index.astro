@@ -40,7 +40,7 @@ try {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f0e7">
+<meta name="theme-color" content="#f1e7d5">
 <link rel="preload" href="/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Warquah Faiz. Desktop software, developer tools, and notes from the work. Based in Odisha, India.">
@@ -104,7 +104,6 @@ try {
 </script>
 <title>Warquah Faiz / Software & notes</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<script is:inline>try{var t=localStorage.getItem('wf-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style is:global>
 @font-face{font-family:'Fraunces';src:url('/fonts/fraunces-variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Inter';src:url('/fonts/inter-variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -348,30 +347,82 @@ a.mcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(54,34,20,.1
 .copy{border-radius:0;border-color:#d7b5a6;color:#f4f0e7}
 .contact-footer{border-top-color:rgba(244,240,231,.24)}
 .contact .float-icon{stroke:#f08a70;opacity:.62}
+.contact .founder-note{display:flex;align-items:baseline;gap:12px;width:max-content;max-width:100%;margin:0 0 26px;padding:12px 0;border-top:1px solid rgba(244,240,231,.24);border-bottom:1px solid rgba(244,240,231,.24)}
+.contact .founder-note .mono{color:#d7b5a6;font-size:9px;letter-spacing:.13em}
+.contact .founder-note>a{color:#fff;font:italic clamp(20px,2.8vw,30px)/1.2 var(--serif);border-bottom:1px solid #f08a70}
+.contact .founder-note>a span{display:inline-block;margin-left:4px;color:#f08a70;font:normal .7em var(--sans);transition:transform .2s ease}
+.contact .founder-note>a:hover span{transform:translate(3px,-3px)}
 .status{color:#f4f0e7}
 .theme-toggle-solo{display:none!important}
 @media(max-width:850px){.masthead{grid-template-columns:1fr auto;padding-inline:24px}.masthead-links{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:12px}.masthead .theme-toggle{grid-column:2;grid-row:1}.hero-in{padding-top:155px}.hero .intro-bottom{grid-template-columns:1fr 1fr}.section-head{grid-template-columns:minmax(100px,.55fr) minmax(0,2fr);row-gap:12px}.section-head>span:last-child{grid-column:2;grid-row:2;justify-self:start}.writing-layout,.toolbox,.activity{gap:32px}}
-@media(max-width:600px){.wrap{width:calc(100% - 40px)}.masthead{padding:12px 20px;gap:8px}.masthead-monogram{width:34px;height:34px;font-size:22px}.masthead-brand strong{font-size:9px}.masthead-brand small{font-size:7px}.masthead-links a{font-size:8px}.hero-in{width:calc(100% - 40px);padding-top:142px}.hero-index{font-size:8px}.hero #techtext{height:clamp(100px,27vw,150px)}.hero .intro-bottom{grid-template-columns:1fr;gap:16px}.hero .intro-bottom p:first-child{font-size:30px}.hero .intro-bottom .aside{justify-self:start}.section-head{grid-template-columns:1fr auto;padding-bottom:18px}.section-head .dir{grid-column:1;grid-row:1}.section-head h2{grid-column:1/-1;grid-row:2;font-size:40px}.section-head>span:last-child{grid-column:2;grid-row:1;font-size:8px}.work-grid{grid-template-columns:1fr;grid-template-rows:auto;max-width:none;gap:12px;padding-top:8px}.mcard:first-child{grid-row:auto}.mcard:first-child .mcard-media{aspect-ratio:1.15}.mcard:not(:first-child){display:grid;grid-template-columns:.78fr 1.22fr}.mcard:not(:first-child) .mcard-media{aspect-ratio:1}.writing-layout,.toolbox,.activity{grid-template-columns:1fr;gap:14px}.writing-intro{max-width:10ch;font-size:48px}.toolbox,.activity{margin-top:36px;padding-top:20px}.gh-cal{gap:2px;padding:6px;overflow:hidden}.gh-week{flex:1;min-width:0;gap:2px}.gh-cell{width:100%;height:auto;aspect-ratio:1}.contact{margin-top:0}.contact h2{font-size:84px}.contact-footer{grid-template-columns:1fr;gap:10px}.socials{flex-wrap:wrap}.contact .float-icon{display:none}}
+@media(max-width:600px){.wrap{width:calc(100% - 40px)}.masthead{padding:12px 20px;gap:8px}.masthead-monogram{width:34px;height:34px;font-size:22px}.masthead-brand strong{font-size:9px}.masthead-brand small{font-size:7px}.masthead-links a{font-size:8px}.hero-in{width:calc(100% - 40px);padding-top:142px}.hero-index{font-size:8px}.hero #techtext{height:clamp(100px,27vw,150px)}.hero .intro-bottom{grid-template-columns:1fr;gap:16px}.hero .intro-bottom p:first-child{font-size:30px}.hero .intro-bottom .aside{justify-self:start}.section-head{grid-template-columns:1fr auto;padding-bottom:18px}.section-head .dir{grid-column:1;grid-row:1}.section-head h2{grid-column:1/-1;grid-row:2;font-size:40px}.section-head>span:last-child{grid-column:2;grid-row:1;font-size:8px}.work-grid{grid-template-columns:1fr;grid-template-rows:auto;max-width:none;gap:12px;padding-top:8px}.mcard:first-child{grid-row:auto}.mcard:first-child .mcard-media{aspect-ratio:1.15}.mcard:not(:first-child){display:grid;grid-template-columns:.78fr 1.22fr}.mcard:not(:first-child) .mcard-media{aspect-ratio:1}.writing-layout,.toolbox,.activity{grid-template-columns:1fr;gap:14px}.writing-intro{max-width:10ch;font-size:48px}.toolbox,.activity{margin-top:36px;padding-top:20px}.gh-cal{gap:2px;padding:6px;overflow:hidden}.gh-week{flex:1;min-width:0;gap:2px}.gh-cell{width:100%;height:auto;aspect-ratio:1}.contact{margin-top:0}.contact h2{font-size:84px}.contact-footer{grid-template-columns:1fr;gap:10px}.socials{flex-wrap:wrap}.contact .float-icon{display:none}.contact .founder-note{margin-bottom:20px}}
+
+/* Victorian editorial finish: engraved rules, parchment, burgundy and gilt. */
+:root{color-scheme:light;--paper:#f1e7d5;--ink:#2d1e1b;--muted:#69544a;--line:#cbb99a;--blue:#702e31;--gold:#a9844f}
+html,body{background:#f1e7d5;color:#2d1e1b}
+body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,252,242,.7),transparent 64%),repeating-linear-gradient(0deg,rgba(92,62,41,.018) 0,rgba(92,62,41,.018) 1px,transparent 1px,transparent 5px)}
+#gradientascii{opacity:.055;filter:sepia(.8);mix-blend-mode:multiply}
+.hero{min-height:100svh;background:#321d1e;border-bottom:5px double #a9844f}
+.hero .scene{filter:sepia(.82) saturate(.52) hue-rotate(330deg) brightness(.56) contrast(1.08)}
+.hero-shade{background:linear-gradient(90deg,rgba(38,20,22,.88),rgba(48,27,27,.64) 48%,rgba(34,20,19,.18)),linear-gradient(0deg,rgba(27,15,16,.67),transparent 58%)}
+.hero:after{content:"";position:absolute;z-index:2;pointer-events:none;inset:24px;border:1px solid rgba(205,171,112,.68);outline:1px solid rgba(205,171,112,.38);outline-offset:5px}
+.hero-in{width:min(1160px,100% - 112px);padding:clamp(76px,11vh,118px) 0 48px}
+.hero-index{max-width:860px;border-top-color:rgba(221,194,146,.65);font-size:9px;letter-spacing:.2em}
+.hero-index:before{content:"❧";margin-right:10px;color:#d5b274;font:22px/1 var(--serif)}
+.hero-index span{color:#d5b274}
+.hero #name{font-weight:500;letter-spacing:-.055em;text-shadow:0 4px 28px rgba(0,0,0,.25)}
+.hero #techtext{filter:sepia(.18)}
+.hero .float-btn{border-color:rgba(213,178,116,.7);color:#f5e8cf;background:rgba(42,23,23,.35)}
+.hero .float-btn:hover{color:#f0d29b;border-color:#f0d29b}
+.hero .intro-bottom{border-top-color:rgba(213,178,116,.65)}
+.hero .intro-bottom p:first-child{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.hero .intro-bottom .aside{font-family:var(--serif);font-size:16px}
+.hero .intro-bottom a{border-bottom-color:#d5b274}
+.hero .caret{background:#d5b274}
+#main>section{padding:clamp(62px,8vw,104px) 0;background:rgba(248,240,226,.68);border-bottom:3px double #c1a77d}
+#main>section:before{font-style:italic;color:rgba(112,46,49,.045)}
+.section-head{position:relative;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;border-top:3px double #a9844f;border-bottom:1px solid #cbb99a;padding:16px 0 20px}
+.section-head:before{content:"✦";grid-column:2;grid-row:1;align-self:start;color:#a9844f;font-size:14px}
+.section-head .dir{grid-column:1;grid-row:1;color:#702e31;font-size:9px;letter-spacing:.18em}
+.section-head h2{grid-column:2;grid-row:1;padding-top:14px;text-align:center;font-size:clamp(30px,4vw,52px);font-style:italic;font-weight:450;letter-spacing:-.04em}
+.section-head>span:last-child{grid-column:3;grid-row:1;color:#806a53;font-size:8px;letter-spacing:.14em}
+.work-grid{padding-top:26px;gap:18px}
+.mcard{position:relative;padding:11px;border:3px double #b59b70;border-radius:0;background:#f8f0e2;box-shadow:inset 0 0 0 4px rgba(255,255,255,.45)}
+.mcard:before{content:"";position:absolute;inset:5px;border:1px solid rgba(169,132,79,.38);pointer-events:none;z-index:2}
+.mcard-media{filter:sepia(.24) saturate(.8)}
+.mcard-title{font-family:var(--serif);font-weight:500;font-style:italic;letter-spacing:-.025em}
+.mcard-desc{color:#69544a}
+.note{border-top:1px solid #c1a77d}
+.note:last-child{border-bottom:1px solid #c1a77d}
+.note h3{font-family:var(--serif);font-weight:500;font-style:italic;letter-spacing:-.02em}
+.note .mono,.toolbox .mono,.activity .mono{color:#702e31;letter-spacing:.15em}
+.note .arr,.activity-total strong{color:#8b5f35}
+.toolbox,.activity{border-top:3px double #a9844f}
+.gh-cal{border:3px double #b59b70;background:#f8f0e2;padding:12px}
+.gh-cell{background:#eadfc9}.gh-cell.l1{background:#d6c49e}.gh-cell.l2{background:#b98c69}.gh-cell.l3{background:#995c4b}.gh-cell.l4{background:#702e31}
+.contact{position:relative;overflow:hidden;border-top:5px double #a9844f;background:#321d1e;color:#f1e7d5}
+.contact:before{content:"❧";position:absolute;top:5%;right:7%;color:rgba(213,178,116,.12);font:clamp(120px,24vw,320px)/1 var(--serif);pointer-events:none}
+.contact:after{content:"";position:absolute;inset:18px;pointer-events:none;border:1px solid rgba(213,178,116,.38)}
+.contact .wrap{position:relative;z-index:1}
+.contact-top{color:#d8c4a4}.contact-top span:first-child{color:#d5b274}
+.contact h2{font-weight:450;font-style:italic;letter-spacing:-.045em}
+.contact h2 em{color:#d5b274}
+.contact .founder-note{border-color:rgba(213,178,116,.5)}
+.contact .founder-note .mono{color:#d8c4a4}
+.contact .founder-note>a{border-color:#d5b274}
+.contact .founder-note>a span,.contact .float-icon{color:#d5b274;stroke:#d5b274}
+.email{border-color:#d5b274}
+.contact-footer{border-top-color:rgba(213,178,116,.42)}
+.footer-credit{color:#d8c4a4}
+.hero .wrap,.hero-in{max-width:1160px}
+@media(max-width:850px){.hero-in{padding-top:82px}.section-head{grid-template-columns:1fr auto;row-gap:8px}.section-head:before{grid-column:2;grid-row:1}.section-head .dir{grid-column:1;grid-row:1}.section-head h2{grid-column:1/-1;grid-row:2;text-align:left;padding-top:2px}.section-head>span:last-child{grid-column:1/-1;grid-row:3;justify-self:start}.hero .intro-bottom{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hero:after{inset:12px;outline-offset:3px}.hero-in{padding-top:72px}.hero #techtext{height:clamp(100px,27vw,150px)}.section-head h2{font-size:38px}.mcard:not(:first-child){grid-template-columns:.78fr 1.22fr}.contact:after{inset:10px}.contact h2{font-size:76px}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div id="gradientascii" aria-hidden="true"></div>
 <section class="intro hero" aria-labelledby="name">
-<header class="masthead">
-  <a class="masthead-brand" href="#top" aria-label="Warquah Faiz home">
-    <span class="masthead-monogram" aria-hidden="true">W</span>
-    <span><strong>WARQUAH FAIZ</strong><small>SOFTWARE · NOTES · ORIGIN LOGIC</small></span>
-  </a>
-  <nav class="masthead-links" aria-label="Primary navigation">
-    <a href="#work">Work</a><a href="#writing">Notes</a>
-    <a href="#activity">Activity</a><a href="#contact">Contact ↗</a>
-  </nav>
-  <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l-2.1-2.1M16.6 7.4l-2.1-2.1"/></svg>
-    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.6A8.1 8.1 0 0 1 10.4 4a8.1 8.1 0 1 0 9.6 9.6z"/></svg>
-  </button>
-</header>
 <canvas id="scene" class="scene" width="240" height="135" aria-hidden="true"></canvas>
 <canvas id="hero-shader" class="hero-shader" aria-hidden="true"></canvas>
 <div class="hero-shade" aria-hidden="true"></div>
@@ -441,7 +492,7 @@ a.mcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(54,34,20,.1
 </section>
 </main>
 </div>
-<footer id="contact" class="contact"><div class="wrap"><div class="contact-top mono reveal"><span>Open to projects</span><span>Prefer async? Email.</span></div><h2 class="reveal">Say <em>hello.</em></h2><svg class="float-icon fi-mail" viewBox="0 0 38 38" aria-hidden="true"><rect x="4" y="8" width="30" height="22" rx="2"/><path d="M5 10l14 11 14-11"/></svg><div class="email-line reveal"><span id="starborder"><a class="email" href="mailto:warquah.dev@proton.me">warquah.dev@proton.me ↗</a></span><button class="copy" type="button" id="copy" hidden>Copy email</button></div><p class="status" id="copy-status" role="status" aria-live="polite"></p></div></footer>
+<footer id="contact" class="contact"><div class="wrap"><div class="contact-top mono reveal"><span>Open to projects</span><span>Prefer async? Email.</span></div><h2 class="reveal">Say <em>hello.</em></h2><div class="founder-note reveal"><span class="mono">Founder at</span><a href="https://x.com/TeamOriginLogic" target="_blank" rel="noopener noreferrer">Team Origin Logic <span aria-hidden="true">↗</span></a></div><svg class="float-icon fi-mail" viewBox="0 0 38 38" aria-hidden="true"><rect x="4" y="8" width="30" height="22" rx="2"/><path d="M5 10l14 11 14-11"/></svg><div class="email-line reveal"><span id="starborder"><a class="email" href="mailto:warquah.dev@proton.me">warquah.dev@proton.me ↗</a></span><button class="copy" type="button" id="copy" hidden>Copy email</button></div><p class="status" id="copy-status" role="status" aria-live="polite"></p></div></footer>
 <svg id="gem" viewBox="-60 -60 120 120" aria-hidden="true"></svg>
 <script is:inline>
 /* All core content and navigation work without JavaScript. */
@@ -573,46 +624,6 @@ document.documentElement.classList.add('js');
 })();
 </script>
 <script is:inline>
-/* Theme toggle with a ripple reveal from the button. Choice persists in
-   localStorage under the same key the notes pages use; default is light. */
-(function(){
- var btn=document.getElementById('theme-toggle');if(!btn)return;
- var root=document.documentElement;
- var meta=document.querySelector('meta[name="theme-color"]');
- var colors={light:'#f4f0e7',dark:'#171411'};
- var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function apply(t){
-  root.dataset.theme=t;
-  try{localStorage.setItem('wf-theme',t);}catch(e){}
-  if(meta)meta.setAttribute('content',colors[t]);
-  var dark=t==='dark';
-  btn.setAttribute('aria-pressed',dark?'true':'false');
-  btn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
- }
- apply(root.dataset.theme==='dark'?'dark':'light');
- btn.addEventListener('click',function(){
-  var next=root.dataset.theme==='dark'?'light':'dark';
-  if(reduce){apply(next);return;}
-  var r=btn.getBoundingClientRect();
-  var x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);
-  var maxR=Math.ceil(Math.hypot(Math.max(x,window.innerWidth-x),Math.max(y,window.innerHeight-y)));
-  var rip=document.createElement('div');
-  rip.className='theme-ripple';
-  rip.style.background=colors[next];
-  rip.style.clipPath='circle(0px at '+x+'px '+y+'px)';
-  document.body.appendChild(rip);
-  var anim=rip.animate(
-   [{clipPath:'circle(0px at '+x+'px '+y+'px)'},{clipPath:'circle('+maxR+'px at '+x+'px '+y+'px)'}],
-   {duration:650,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-  anim.onfinish=function(){
-   apply(next);
-   var fade=rip.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease-out',fill:'forwards'});
-   fade.onfinish=function(){rip.remove();};
-  };
- });
-})();
-</script>
-<script is:inline>
 /* Delight layer: letter splitting for choreography, magnetic hero buttons,
    specimen tilt, calendar cascade index. Enhancement only: skipped under
    reduced-motion, and the page renders fully without it. */
@@ -673,15 +684,7 @@ document.documentElement.classList.add('js');
    card.addEventListener('pointerleave',function(){card.style.transform='';});
   });
  }
- /* press d to flip the theme - same path as the toggle button */
- document.addEventListener('keydown',function(e){
-  if(e.key!=='d'&&e.key!=='D')return;
-  if(e.metaKey||e.ctrlKey||e.altKey)return;
-  var t=e.target;
-  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
-  var b=document.getElementById('theme-toggle');
-  if(b)b.click();
- });
+
  try{
   console.log('%c      ( (\n       ) )\n    ........\n    |      |]\n    \\      /\n     `----`','font-family:monospace');
   console.log('you found the console. source: https://github.com/WarquahF/warquahf.github.io');
