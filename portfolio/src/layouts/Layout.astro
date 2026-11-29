@@ -76,6 +76,15 @@ const rail = [
         document.documentElement.dataset.theme = 'light';
       }
     </script>
+    <script is:inline>
+      try {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const d = document.documentElement;
+          d.classList.add('swarming');
+          window.__swarmT = setTimeout(() => d.classList.remove('swarming'), 4500);
+        }
+      } catch {}
+    </script>
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -424,7 +433,10 @@ const rail = [
         transition: top 0.2s ease;
       }
       .skip:focus { top: 1rem; }
+      html.swarming #main, html.swarming .rail, html.swarming .nav {
+        opacity: 0;
+      }
     </style>
-    <script is:inline src="/swarm.js?v=1" defer></script>
+    <script is:inline src="/swarm.js?v=2" defer></script>
   </body>
 </html>

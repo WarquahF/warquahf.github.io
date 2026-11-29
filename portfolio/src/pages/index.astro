@@ -105,6 +105,7 @@ try {
 <title>Warquah Faiz / Software & notes</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script is:inline>try{var t=localStorage.getItem('wf-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script is:inline>try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('swarming');window.__swarmT=setTimeout(function(){d.classList.remove('swarming')},4500)}}catch(e){}</script>
 <style is:global>
 @font-face{font-family:'Fraunces';src:url('/fonts/fraunces-variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Inter';src:url('/fonts/inter-variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
@@ -134,6 +135,7 @@ a.mcard:hover .mcard-arr{transform:translate(2px,-2px)}
 .copy:hover{background:#ffffff1a}.copy[hidden]{display:none}.contact-footer{border-top:1px solid #ffffff55;padding-top:23px;display:flex;justify-content:space-between;gap:28px;align-items:center;font-size:12px}.socials{display:flex;gap:24px}.socials a{padding:10px 0}.contact-footer .back{font:11px var(--mono);padding:10px 0}.status{min-height:24px;color:#fff;font-size:12px;margin:-48px 0 24px}.footer-credit{color:#d6dfff}.fade-in{animation:arrive .85s ease-out both}.intro-bottom{animation-delay:.45s}@keyframes blink{0%,68%{opacity:1}69%,100%{opacity:0}}@keyframes rotate{to{transform:rotate(360deg)}}@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
 .float-icon{position:absolute;fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;animation:floaty 7s ease-in-out infinite}
+html.swarming #scene,html.swarming .hero-shade,html.swarming .hero-in,html.swarming #main,html.swarming #contact .wrap,html.swarming #gem{opacity:0}
 .hero-socials{display:flex;gap:14px;margin:0 0 20px}.float-btn{position:static;width:54px;height:54px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);background:var(--paper);animation:floaty 8s ease-in-out infinite,fadein .8s ease-out .95s backwards;transition:border-color .25s,color .25s;z-index:2}
 .float-btn svg{width:22px;height:22px;fill:currentColor}
 .float-btn:hover{border-color:var(--blue);color:var(--blue)}
@@ -674,6 +676,6 @@ document.documentElement.classList.add('js');
 document.fonts.ready.then(function(){var s=document.createElement('script');s.src='/techtext.js?v=2';s.defer=true;document.body.appendChild(s);});
 </script>
 <script is:inline src="/starborder.js" defer></script>
-<script is:inline src="/swarm.js?v=1" defer></script>
+<script is:inline src="/swarm.js?v=2" defer></script>
 </body>
 </html>
