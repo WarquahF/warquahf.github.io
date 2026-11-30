@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { ViewTransitions } from 'astro:transitions';
+
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; publishedTime?: string }
+const {
+  title = 'Warquah Faiz · Software Developer',
+  description = 'Warquah Faiz builds Blink, an agent harness for macOS, Windows and Linux, and other local-first software.',
+  type = 'website',
+  publishedTime,
+} = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : '';
+const graph: Record<string, unknown>[] = [
+  { '@type': 'Person', '@id': 'https://warquahf.github.io/#person', name: 'Warquah Faiz', url: 'https://warquahf.github.io/', email: 'mailto:warquah.dev@proton.me', sameAs: ['https://github.com/WarquahF', 'https://x.com/warquah35', 'https://www.instagram.com/warquahfaiz'] },
+  { '@type': 'WebSite', '@id': 'https://warquahf.github.io/#site', url: 'https://warquahf.github.io/', name: 'Warquah Faiz', author: { '@id': 'https://warquahf.github.io/#person' } },
+];
+if (type === 'article') graph.push({ '@type': 'BlogPosting', headline: title.replace(/ · Notes$/, ''), description, url: canonical, ...(publishedTime ? { datePublished: publishedTime } : {}), author: { '@id': 'https://warquahf.github.io/#person' } });
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:image" content="https://warquahf.github.io/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={jsonLd} />
+    <ViewTransitions />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Warquah Faiz, home">Warquah Faiz</a>
+        <nav aria-label="Main">
+          <a href="/#projects">Projects</a>
+          <a href="/#stack">Stack</a>
+          <a href="/#activity">Activity</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer>
+      <div class="wrap">
+        <div class="row">
+          <span class="mono">Contact</span>
+          <div>
+            <p class="lead">Leading <a href="https://x.com/TeamOriginLogic" target="_blank" rel="noopener noreferrer">Team Origin Logic<span aria-hidden="true"> ↗</span></a></p>
+            <p class="social">
+              <a href="mailto:warquah.dev@proton.me">Email</a>
+              <a href="https://github.com/WarquahF" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://x.com/warquah35" target="_blank" rel="noopener noreferrer">X</a>
+              <a href="https://instagram.com/warquahfaiz" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
