@@ -1,0 +1,48 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length], index: i + 1 },
+  }));
+}
+const { project: p, next, index } = Astro.props;
+const rise = {
+  forwards: {
+    old: { name: 'fadeOut', duration: '0.2s', easing: 'ease-in', fillMode: 'forwards' },
+    new: { name: 'riseIn', duration: '0.6s', easing: 'cubic-bezier(.2,.8,.2,1)', fillMode: 'backwards' },
+  },
+  backwards: {
+    old: { name: 'fadeOut', duration: '0.2s', easing: 'ease-in', fillMode: 'forwards' },
+    new: { name: 'riseIn', duration: '0.6s', easing: 'cubic-bezier(.2,.8,.2,1)', fillMode: 'backwards' },
+  },
+};
+---
+<Layout title={`${p.name} · Warquah Faiz`} description={p.lead}>
+  <main id="main" transition:animate={rise}>
+    <div class="wrap">
+      <a class="back mono" href="/#projects">← Projects</a>
+      <header class="ph">
+        <h1 transition:name={`name-${p.slug}`}>{p.name}</h1>
+        <p class="lead">{p.lead}</p>
+        <p class="meta mono"><span class="tnum">{String(index).padStart(2, '0')}</span><span>{p.kind}</span>{p.status && <span>{p.status}</span>}</p>
+      </header>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="defs">
+        {p.sections.map((s) => (
+          <dl><div class="row"><dt>{s.label}</dt><dd>{s.text}</dd></div></dl>
+        ))}
+        {p.flow && (
+          <dl><div class="row"><dt>Flow</dt><dd><ol class="flow">{p.flow.map((f) => <li>{f}</li>)}</ol></dd></div></dl>
+        )}
+        <dl><div class="row"><dt>Stack</dt><dd><ul class="chips">{p.stack.map((s) => <li>{s}</li>)}</ul></dd></div></dl>
+      </div>
+      <nav class="next" aria-label="Next project">
+        <a class="mono" href="/#projects">All projects</a>
+        <a href={`/projects/${next.slug}/`}>{next.name} →</a>
+      </nav>
+    </div>
+  </main>
+</Layout>
