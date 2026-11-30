@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import CommandPalette from '../components/svelte/CommandPalette.svelte';
 
 interface Props {
   title?: string;
@@ -63,12 +62,17 @@ const rail = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f1e7d5" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#dfdedb" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=VT323&display=swap" rel="stylesheet" />
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -124,7 +128,6 @@ const rail = [
       </main>
     </div>
 
-    <CommandPalette client:idle />
     <script is:inline src="/grainient.js?v=1" defer></script>
 
     <script>
