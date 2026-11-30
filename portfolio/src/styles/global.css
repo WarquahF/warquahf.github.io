@@ -498,6 +498,83 @@ a:hover .link-arrow { transform: translateX(4px); }
 
 ul { list-style: none; margin: 0; padding: 0; }
 
+/* ---- full-site pixel-art skin ------------------------------------------ */
+
+:root {
+  --bg: #101a1b;
+  --bg-raised: #192729;
+  --bg-sunken: #0b1213;
+  --line: #304748;
+  --line-strong: #58716e;
+  --ink: #f0f0cf;
+  --ink-dim: #b1c2a2;
+  --ink-faint: #829b88;
+  --signal: #ffc857;
+  --signal-dim: #b68032;
+  --signal-ghost: rgba(255, 200, 87, 0.12);
+  --go: #75d69c;
+  --link: #f0f0cf;
+  --font-display: var(--font-mono);
+  --font-body: var(--font-mono);
+  --radius: 0px;
+  --radius-sm: 0px;
+  color-scheme: dark;
+}
+
+[data-theme='dark'] {
+  --bg: #101a1b;
+  --bg-raised: #192729;
+  --bg-sunken: #0b1213;
+  --line: #304748;
+  --line-strong: #58716e;
+  --ink: #f0f0cf;
+  --ink-dim: #b1c2a2;
+  --ink-faint: #829b88;
+  --signal: #ffc857;
+  --signal-dim: #b68032;
+  --signal-ghost: rgba(255, 200, 87, 0.12);
+  --go: #75d69c;
+  --link: #f0f0cf;
+  color-scheme: dark;
+}
+
+html, body { background-color: var(--bg); }
+body {
+  background-image:
+    linear-gradient(rgba(111, 158, 139, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 158, 139, 0.055) 1px, transparent 1px);
+  background-size: 16px 16px;
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: none;
+  text-rendering: geometricPrecision;
+}
+
+/* Pixel scenes use flat fills, square corners and stepped borders. */
+*, *::before, *::after { border-radius: 0 !important; }
+.grain { display: none; }
+.glass, .nav.is-solid {
+  background: var(--bg-raised);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+.glass { border: 2px solid var(--line-strong); }
+.progress { height: 4px; }
+.eyebrow::before { width: 6px; height: 6px; }
+.tick, .tick-major { height: 3px; }
+.flow-node, .btn, .project-card, .command-palette, .nav-menu,
+.status-card, .contact-card, .repo, .tech-chip {
+  border-width: 2px !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+h1, h2, h3, .stage-statement { letter-spacing: 0; }
+a, button { image-rendering: pixelated; }
+
+[data-theme='dark'] #closing { background: var(--bg-sunken); }
+#closing { background: var(--bg-sunken); }
+
+::selection { background: var(--signal); color: #101a1b; }
+
 /* ---- reduced motion: functionality preserved, decoration off ------------ */
 
 @media (prefers-reduced-motion: reduce) {

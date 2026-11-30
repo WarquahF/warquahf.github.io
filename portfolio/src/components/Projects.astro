@@ -48,23 +48,22 @@ const trees: Record<string, { name: string; kind: 'dir' | 'file'; note?: string 
 <section class="section work" id="work" aria-labelledby="work-title">
   <div class="section-inner">
     <p class="eyebrow"><span class="path">/work</span></p>
-    <h2 class="work-title" id="work-title" data-entrance>Two projects. One standard.</h2>
-    <p class="work-lede" data-reveal>Desktop software and developer tooling. The source is private while it's in progress. The write-ups, decisions and notes below are public. Select a project to read more.</p>
+    <h2 class="work-title" id="work-title" data-entrance>Things I’ve been building.</h2>
+    <p class="work-lede" data-reveal>Desktop tools shaped by problems I’ve run into. Here’s what each one does and the parts I worked on.</p>
 
     <div class="work-list">
-      {projects.map((p, i) => (
-        <article class="project" data-project={p.slug} data-active={i === 0 ? 'true' : 'false'}>
+      {projects.map((p) => (
+        <article class="project" data-project={p.slug} data-active="true">
           <div class="project-main">
             <div class="project-copy">
               <p class="project-meta mono">
-                <span>{String(i + 1).padStart(2, '0')}</span>
                 <span class="project-kind">{p.kind}</span>
               </p>
               <h3 class="project-name">
                 <button
                   type="button"
                   class="project-toggle"
-                  aria-expanded={i === 0 ? 'true' : 'false'}
+                  aria-expanded="true"
                   aria-controls={`detail-${p.slug}`}
                   data-toggle={p.slug}
                 >
@@ -79,11 +78,11 @@ const trees: Record<string, { name: string; kind: 'dir' | 'file'; note?: string 
                 class="project-detail"
                 id={`detail-${p.slug}`}
                 data-detail={p.slug}
-                inert={i === 0 ? undefined : true}
               >
                 <div class="project-detail-inner">
                   <p class="project-detail-text">{p.detail}</p>
-                  <ul class="project-points">
+                  <p class="contribution-label mono">What I worked on</p>
+                  <ul class="project-points" aria-label={`What I worked on for ${p.name}`}>
                     {p.points.map((pt) => <li>{pt}</li>)}
                   </ul>
                   <div class="project-stack mono" aria-label="Technologies">
@@ -189,46 +188,22 @@ const trees: Record<string, { name: string; kind: 'dir' | 'file'; note?: string 
 </section>
 
 <script>
-  // Single-active editorial viewer + restrained cursor lift.
+  // Independent project details + restrained cursor lift.
   // No libraries: class flips + CSS transitions, one rAF per gesture.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.project'));
 
-  const setActive = (slug: string | null) => {
-    cards.forEach((card) => {
-      const isOn = slug !== null && card.dataset.project === slug;
-      card.setAttribute('data-active', isOn ? 'true' : 'false');
-      const btn = card.querySelector<HTMLButtonElement>('[data-toggle]');
-      if (btn) btn.setAttribute('aria-expanded', isOn ? 'true' : 'false');
-      // Keep collapsed details out of the tab order: content is duplicated
-      // by the always-visible summary + View Project link above.
-      const detail = card.querySelector<HTMLElement>('[data-detail]');
-      if (detail) {
-        if (isOn) {
-          detail.removeAttribute('inert');
-        } else {
-          detail.setAttribute('inert', '');
-        }
-      }
-    });
-  };
-
-  // Initialize inert state to match the server-rendered active card.
-
   cards.forEach((card) => {
-    const slug = card.dataset.project ?? '';
     const btn = card.querySelector<HTMLButtonElement>('[data-toggle]');
-    const detail = card.querySelector<HTMLElement>('[data-detail]');
-    // Server renders the first project open; mirror that for AT + keyboard.
-    if (detail && card.getAttribute('data-active') !== 'true') {
-      detail.setAttribute('inert', '');
-    }
     btn?.addEventListener('click', () => {
       const currently = card.getAttribute('data-active') === 'true';
-      // Only one expanded at a time; clicking the open one collapses it.
-      setActive(currently ? null : slug);
+      const isOn = !currently;
+      card.setAttribute('data-active', isOn ? 'true' : 'false');
+      btn.setAttribute('aria-expanded', isOn ? 'true' : 'false');
+      const detail = card.querySelector<HTMLElement>('[data-detail]');
+      if (detail) detail.toggleAttribute('inert', !isOn);
     });
   });
 
@@ -275,15 +250,26 @@ const trees: Record<string, { name: string; kind: 'dir' | 'file'; note?: string 
 
   .work-list {
     margin-top: clamp(2.5rem, 6vw, 4.5rem);
-    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
   }
 
   /* Editorial viewer: text column + protruding repo visual. Alternating
      sides give the asymmetry; geometry is a plain offset, no 3D. */
   .project {
-    padding: clamp(2.75rem, 6vw, 4.75rem) 0;
-    border-bottom: 1px solid var(--line);
+    align-self: start;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    border: 2px solid var(--line);
+    background: var(--bg-raised);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
   }
+
+  .project:first-child { grid-row: span 2; }
+  .project:first-child .project-main { grid-template-columns: 1fr; }
+  .project:first-child .project-visual { order: 2; }
+  .project:first-child .project-copy { order: 1; }
+  .project:first-child .repo { margin: 0; }
 
   .project-main {
     display: grid;
@@ -292,20 +278,20 @@ const trees: Record<string, { name: string; kind: 'dir' | 'file'; note?: string 
     align-items: start;
   }
 
-  .project:nth-child(even) .project-copy { order: 2; }
-  .project:nth-child(even) .project-visual { order: 1; }
+  .project:nth-child(even) .project-copy { order: initial; }
+  .project:nth-child(even) .project-visual { order: initial; }
 
   .project-meta {
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
     font-size: var(--step--2);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.02em;
     color: var(--ink-faint);
     margin: 0 0 var(--space-md);
   }
 
-  .project-kind { margin-left: auto; text-align: right; }
+  .project-kind { text-align: left; }
 
   .project-name { margin: 0; font-size: clamp(2.4rem, 5.5vw, 4rem); letter-spacing: -0.032em; line-height: 0.98; }
 
@@ -412,6 +398,13 @@ const trees: Record<string, { name: string; kind: 'dir' | 'file'; note?: string 
     gap: 0.45rem;
   }
 
+  .contribution-label {
+    margin: var(--space-lg) 0 0;
+    color: var(--signal);
+    font-size: var(--step--2);
+    letter-spacing: 0.03em;
+  }
+
   .project-points li {
     position: relative;
     padding-left: 1rem;
@@ -471,6 +464,8 @@ const trees: Record<string, { name: string; kind: 'dir' | 'file'; note?: string 
     margin-right: 0;
     margin-left: clamp(-3.5rem, -4vw, -1rem);
   }
+
+  .project:nth-child(even) .repo { margin: 0; }
 
   .repo-head {
     display: flex;
@@ -616,9 +611,9 @@ const trees: Record<string, { name: string; kind: 'dir' | 'file'; note?: string 
   /* Intentional mobile design: visual becomes a full-width sheet below
      the copy, without outer protrusion or horizontal overflow. */
   @media (max-width: 900px) {
-    .project-main { grid-template-columns: 1fr; }
-    .project:nth-child(even) .project-copy { order: 1; }
-    .project:nth-child(even) .project-visual { order: 2; }
+    .work-list { grid-template-columns: 1fr; }
+    .project:first-child { grid-row: auto; }
+    .project-main, .project:first-child .project-main { grid-template-columns: 1fr; }
     .repo,
     .project:nth-child(even) .repo { margin: 0; }
     .project-kind { margin-left: 0; }
