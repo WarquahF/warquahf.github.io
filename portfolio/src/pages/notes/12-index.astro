@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+const notes = (await getCollection('notes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Layout title="Notes · Warquah Faiz" description="Short notes on what I'm building and learning.">
+  <main id="main">
+    <div class="wrap">
+      <a class="back mono" href="/">← Home</a>
+      <header class="ph"><h1>Notes</h1></header>
+      <div class="rule" aria-hidden="true"></div>
+      <ul class="nlist" style="margin-top:32px">
+        {notes.map((n) => (
+          <li><a href={`/notes/${n.slug}/`}><span>{n.data.title}</span><span class="mono tnum">{n.data.date.toISOString().slice(0, 10)}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </main>
+</Layout>

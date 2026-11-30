@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({ params: { slug: note.slug }, props: { note } }));
+}
+const note = Astro.props.note;
+const { Content } = await note.render();
+---
+<Layout title={`${note.data.title} · Notes`} description={note.data.summary} type="article" publishedTime={note.data.date.toISOString()}>
+  <main id="main">
+    <div class="wrap">
+      <a class="back mono" href="/notes/">← Notes</a>
+      <header class="ph">
+        <h1 style="font-size:clamp(28px,5vw,44px);text-wrap:balance">{note.data.title}</h1>
+        <p class="meta mono tnum"><span>{note.data.date.toISOString().slice(0, 10)}</span>{note.data.tags && <span>{note.data.tags.join(' · ')}</span>}</p>
+      </header>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="prose" style="margin-top:32px"><Content /></div>
+    </div>
+  </main>
+</Layout>
