@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/3-motion.css';
 import { ViewTransitions } from 'astro:transitions';
 
 interface Props { title?: string; description?: string; type?: 'website' | 'article'; publishedTime?: string }
@@ -27,13 +28,13 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:image" content="https://warquahf.github.io/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={jsonLd} />
+    <script is:inline defer src="/2-scroll.js"></script>
     <ViewTransitions />
   </head>
   <body>
