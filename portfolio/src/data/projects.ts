@@ -15,28 +15,28 @@ export const projects: Project[] = [
   {
     slug: 'blink',
     name: 'Blink',
-    kind: 'Agent harness',
-    lead: 'An agent harness built natively for macOS, Windows and the Linux distros.',
+    kind: 'AI assistant app',
+    lead: 'An app that lets AI assistants work on your computer. Runs on Mac, Windows and Linux.',
     sections: [
       {
         label: 'What it is',
-        text: 'Blink is the layer between AI models and your computer. It holds the conversation, talks to the models, acts on the desktop and keeps the history on your machine.',
+        text: 'Blink sits between AI models and your computer. It keeps the chat, talks to the AI models, does tasks on your desktop and saves the history on your own machine.',
       },
       {
         label: 'Platforms',
-        text: 'One app for macOS, Windows and the Linux distros, built natively for each. It is moving from Electron to Tauri for a lighter footprint and a faster start.',
+        text: 'One app for Mac, Windows and Linux, built for each system. It is moving from Electron to Tauri, so it uses less memory and starts faster.',
       },
       {
         label: 'Models',
-        text: 'Connects to multiple AI providers, including OpenRouter. Local models run through Ollama when that fits the job. A provider router written in Rust decides where each prompt goes.',
+        text: 'Works with several AI providers, including OpenRouter. It can also run models on your own computer through Ollama. A router written in Rust picks where each request goes.',
       },
       {
         label: 'Automation',
-        text: 'Desktop automation lets the agent do work on the machine, not only answer in a chat window.',
+        text: 'The assistant can do tasks on your computer, not just answer in a chat window.',
       },
       {
         label: 'Data',
-        text: 'History is stored locally in SQLite, encrypted, and stays queryable. Nothing has to leave the machine unless you pick a hosted provider.',
+        text: 'Your history is saved on your computer in an encrypted SQLite database, and you can still search it. Nothing leaves your machine unless you choose an online AI provider.',
       },
       {
         label: 'Next',
@@ -50,28 +50,28 @@ export const projects: Project[] = [
   {
     slug: 'ecoquest',
     name: 'Ecoquest',
-    kind: 'Wildlife identification',
-    lead: 'Photograph an animal and get up to three suggested species.',
+    kind: 'Wildlife app',
+    lead: 'Take a photo of an animal and get up to three guesses for what it is.',
     sections: [
       {
         label: 'What it does',
-        text: 'Take or upload a photo. AI suggests up to three species. Pick one and save it with the photo to your collection.',
+        text: 'Take or upload a photo. AI suggests up to three species. Pick one and save it with your photo to your collection.',
       },
       {
         label: 'Accuracy',
-        text: 'Suggested species names are checked against iNaturalist before they reach you.',
+        text: 'Every suggested name is checked against iNaturalist, a large public species database, before you see it.',
       },
       {
         label: 'Focus',
-        text: 'Birds first.',
+        text: 'Birds come first.',
       },
       {
         label: 'Platforms',
-        text: 'Android, iOS and web from one Expo and React Native codebase.',
+        text: 'Runs on Android, iPhone and the web, all from one Expo and React Native codebase.',
       },
       {
         label: 'Privacy',
-        text: 'It uses your own OpenRouter API key. On a phone the key sits in secure storage. Photos go to OpenRouter and its model provider.',
+        text: 'It uses your own OpenRouter API key, which is kept in the secure storage on your phone. Your photos are sent to OpenRouter and the AI model it uses.',
       },
     ],
     stack: ['Expo', 'React Native', 'TypeScript'],
@@ -81,19 +81,19 @@ export const projects: Project[] = [
     slug: 'nugget',
     name: 'Nugget',
     kind: 'Desktop app',
-    lead: 'A desktop app that keeps its data encrypted on your machine.',
+    lead: 'A desktop app that keeps your data encrypted on your own computer.',
     sections: [
       {
         label: 'Shell',
-        text: 'Built with Tauri. A Rust backend and a React and TypeScript frontend.',
+        text: 'Built with Tauri. The engine is written in Rust and the screens in React and TypeScript.',
       },
       {
         label: 'Data',
-        text: 'Stored locally with rusqlite. Stored data is encrypted with AES-GCM.',
+        text: 'Data is saved on your computer with rusqlite and encrypted with AES-GCM.',
       },
       {
         label: 'Interface',
-        text: 'Includes a three.js globe component.',
+        text: 'Includes a 3D globe made with three.js.',
       },
     ],
     stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'SQLite'],
@@ -101,20 +101,20 @@ export const projects: Project[] = [
   {
     slug: 'zest-tty',
     name: 'Zest-TTY',
-    kind: 'Source-to-Odin transpiler',
-    lead: 'Converts supported source code into validated Odin code.',
+    kind: 'Code converter',
+    lead: 'Converts code into Odin, a programming language, and checks the result.',
     sections: [
       {
         label: 'Approach',
-        text: 'Deterministic, with no AI layer. Source goes through a typed intermediate representation and expression passes. The Odin emitter output is then validated.',
+        text: 'No AI involved, so the same input always gives the same output. Your code is turned into a typed intermediate form, cleaned up in a few passes, written out as Odin, then checked.',
       },
       {
         label: 'Scope',
-        text: 'The first release covers a documented subset on purpose. Unsupported constructs become warnings and TODO output instead of pretending to work.',
+        text: 'The first release supports a documented part of the language, on purpose. Anything unsupported shows up as a warning and a TODO note instead of silently breaking.',
       },
       {
         label: 'Releases',
-        text: 'Linux x86_64, macOS x86_64 and ARM64, Windows x86_64, with SHA256 checksums, SBOMs and installers.',
+        text: 'Available for Linux, Mac (Intel and Apple Silicon) and Windows, with SHA256 checksums, SBOMs and installers.',
       },
     ],
     flow: ['Source', 'Parser', 'Typed IR', 'Expression passes', 'Odin emitter', 'Validation'],
