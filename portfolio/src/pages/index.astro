@@ -2,28 +2,31 @@
 import Layout from '../layouts/Layout.astro';
 import { projects } from '../data/projects';
 import { stack } from '../data/stack';
-import { getContributions } from '../data/contributions';
 import { getCollection } from 'astro:content';
 
-const { total, weeks } = await getContributions();
 const notes = (await getCollection('notes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Layout>
   <main id="main">
     <section class="hero" aria-labelledby="name">
+      <div class="glow" aria-hidden="true"></div>
       <div class="wrap">
-        <h1 id="name" class="enter d1">Warquah Faiz</h1>
-        <p class="lead enter d2">Software Dev in India, Odisha<br />Building the things that make your life easier and better<br />Leading team origin logic</p>
+        <h1 id="name" data-reveal="line"><span class="line"><span>Warquah Faiz</span></span></h1>
+        <p class="lead" data-reveal="line" style="--d:140ms">
+          <span class="line"><span>Software Dev in India, Odisha</span></span>
+          <span class="line"><span style="--l:1">Building the things that make your life easier and better</span></span>
+          <span class="line"><span style="--l:2">Leading team origin logic</span></span>
+        </p>
       </div>
     </section>
 
     <section class="block" id="projects" aria-labelledby="projects-h">
       <div class="wrap row">
-        <h2 id="projects-h">Projects</h2>
+        <h2 id="projects-h" data-reveal="up">Projects</h2>
         <ul class="plist">
           {projects.map((p, i) => (
-            <li>
+            <li data-reveal="up">
               <a href={`/projects/${p.slug}/`} aria-label={`${p.name}, ${p.kind}`}>
                 <span class="mono tnum">{pad(i + 1)}</span>
                 <span class="name" transition:name={`name-${p.slug}`}>{p.name}</span>
@@ -38,10 +41,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <section class="block" id="stack" aria-labelledby="stack-h">
       <div class="wrap row">
-        <h2 id="stack-h">My tech stack</h2>
+        <h2 id="stack-h" data-reveal="up">My tech stack</h2>
         <ul class="stack">
           {stack.map((t) => (
-            <li>
+            <li data-reveal="up">
               {t.path ? (
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={t.path} /></svg>
               ) : t.name === 'SQL' ? (
@@ -56,32 +59,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
     </section>
 
-    <section class="block" id="activity" aria-labelledby="activity-h">
-      <div class="wrap row">
-        <h2 id="activity-h">Contributions</h2>
-        <div>
-          {weeks.length ? (
-            <>
-              <p class="total"><b class="tnum">{total.toLocaleString('en-US')}</b> in the last year · <a class="link" href="https://github.com/WarquahF" target="_blank" rel="noopener noreferrer">github.com/WarquahF</a></p>
-              <div class="cal" role="img" aria-label={`GitHub contribution calendar, ${total} contributions in the last year`}>
-                {weeks.map((w) => (
-                  <div class="w">{w.map((d) => <span class={`d l${d.level}`} title={`${d.date}: ${d.count}`}></span>)}</div>
-                ))}
-              </div>
-            </>
-          ) : (
-            <p class="total"><a class="link" href="https://github.com/WarquahF" target="_blank" rel="noopener noreferrer">github.com/WarquahF</a></p>
-          )}
-        </div>
-      </div>
-    </section>
 
     <section class="block" id="notes" aria-labelledby="notes-h">
       <div class="wrap row">
-        <h2 id="notes-h">Notes</h2>
+        <h2 id="notes-h" data-reveal="up">Notes</h2>
         <ul class="nlist">
           {notes.map((n) => (
-            <li><a href={`/notes/${n.slug}/`}><span>{n.data.title}</span><span class="mono tnum">{n.data.date.toISOString().slice(0, 10)}</span></a></li>
+            <li data-reveal="up"><a href={`/notes/${n.slug}/`}><span>{n.data.title}</span><span class="mono tnum">{n.data.date.toISOString().slice(0, 10)}</span></a></li>
           ))}
         </ul>
       </div>
