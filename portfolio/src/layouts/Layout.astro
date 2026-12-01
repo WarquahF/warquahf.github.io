@@ -6,7 +6,7 @@ import { ViewTransitions } from 'astro:transitions';
 interface Props { title?: string; description?: string; type?: 'website' | 'article'; publishedTime?: string }
 const {
   title = 'Warquah Faiz · Software Developer',
-  description = 'Warquah Faiz builds Blink, an agent harness for macOS, Windows and Linux, and other local-first software.',
+  description = 'Warquah Faiz is a software developer from India. He builds Blink, an app that lets AI assistants work on your computer, and other software.',
   type = 'website',
   publishedTime,
 } = Astro.props;
@@ -87,50 +87,19 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   }
 
 
-  var fxOn = false, fxRaf = 0, mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5;
-  function frame() {
-    fxRaf = 0;
-    var y = window.scrollY || 0;
-    var vh = window.innerHeight || 800;
-    var max = Math.max(1, document.documentElement.scrollHeight - vh);
-    var p = Math.min(1, Math.max(0, y / max));
-    var root = document.documentElement.style;
-    root.setProperty('--p', p.toFixed(4));
-    var amb = document.querySelector('.ambient');
-    if (amb) amb.style.transform = 'translate3d(0,' + (-p * 38).toFixed(2) + 'vh,0)';
-    var bar = document.querySelector('.pbar');
-    if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    var hw = document.querySelector('.hero .wrap');
-    if (hw && !reduce.matches) {
-      var k = Math.min(1, y / (vh * 0.8));
-      hw.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0) scale(' + (1 - k * 0.06).toFixed(3) + ')';
-      hw.style.opacity = String(Math.max(0, 1 - k * 1.25).toFixed(3));
-    }
-    var g = document.querySelector('.hero .glow');
-    if (g && !reduce.matches) {
-      mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
-      g.style.translate = ((mx - 0.5) * 6).toFixed(2) + '% ' + ((my - 0.5) * 8 + y * 0.05 / 10).toFixed(2) + '%';
-      if (Math.abs(tx - mx) > 0.002 || Math.abs(ty - my) > 0.002) schedule();
-    }
-  }
-  function schedule() { if (!fxRaf) fxRaf = requestAnimationFrame(frame); }
   function onMove(e) {
-    tx = e.clientX / window.innerWidth; ty = e.clientY / window.innerHeight;
-    var t = e.target && e.target.closest ? e.target.closest('.plist a, .stack li, .nlist a, .cta') : null;
+    var t = e.target && e.target.closest ? e.target.closest('.plist a, .nlist a') : null;
     if (t) {
       var r = t.getBoundingClientRect();
       t.style.setProperty('--sx', (e.clientX - r.left) + 'px');
       t.style.setProperty('--sy', (e.clientY - r.top) + 'px');
     }
-    schedule();
   }
+  var fxOn = false;
   function bindFx() {
-    if (fxOn) { schedule(); return; }
+    if (fxOn) return;
     fxOn = true;
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
     window.addEventListener('pointermove', onMove, { passive: true });
-    schedule();
   }
 
   function teardown() {
@@ -158,25 +127,18 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 
     </script>
     <style is:global>
-/* texture: barely-there paper grain + faint dot grid on the hero */
-body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px}
 .hero{position:relative}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(244,244,245,.14) 0.7px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);mask-image:linear-gradient(to bottom,#000 0%,transparent 85%)}
 .hero .wrap{position:relative}
 
 /* ===== unified dark system: one background, Geist everywhere, aurora that follows the page ===== */
-html:root{color-scheme:dark;--bg:#0b0b10;--ink:#f4f4f5;--muted:#9a9aa8;--line:rgba(255,255,255,.1);--accent:#a5a8ff;--sans:'Geist',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--mono:'Geist Mono',ui-monospace,'SF Mono',monospace}
+html:root{color-scheme:dark;--bg:#0b0b10;--ink:#f4f4f5;--muted:#9a9aa8;--line:rgba(255,255,255,.1);--accent:#8fb4ff;--sans:'Geist',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--mono:'Geist Mono',ui-monospace,'SF Mono',monospace}
 html,body{background:var(--bg)}
 body,body *:not(svg):not(path){font-family:var(--sans)}
 body .mono,body .tnum,body .stack .glyph,body .prose code,body .prose pre,body .chips li,body .defs dt,body section.block>.wrap>.row>h2{font-family:var(--mono)}
 body{font-size:15px;font-feature-settings:'ss01','cv11';text-rendering:optimizeLegibility}
-.ambient{position:fixed;left:0;right:0;top:0;height:220vh;z-index:0;pointer-events:none;will-change:transform;
-  background:
-    radial-gradient(46% 22% at 50% 12%,rgba(129,140,248,.30),transparent 70%),
-    radial-gradient(40% 16% at 85% 42%,rgba(99,102,241,.16),transparent 70%),
-    radial-gradient(40% 16% at 10% 70%,rgba(139,92,246,.14),transparent 70%)}
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 30% at 50% 0%,rgba(59,130,246,.14),transparent 70%)}
+body .hero .glow{background:radial-gradient(50% 34% at 50% 18%,rgba(96,165,250,.85) 0%,transparent 60%),radial-gradient(70% 55% at 50% 10%,rgba(37,99,235,.5) 0%,transparent 65%),radial-gradient(90% 80% at 50% 0%,rgba(30,58,138,.4) 0%,transparent 70%)}
 main,footer,.top{position:relative;z-index:1}
-.pbar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#6366f1,#a5a8ff,#c4b5fd)}
 body .top{position:sticky;z-index:20;background:rgba(11,11,16,.55);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-bottom:1px solid var(--line)}
 .top .brand{font-weight:600;letter-spacing:-.02em}
 .top nav a{position:relative;padding:4px 0}
@@ -184,28 +146,15 @@ body .top{position:sticky;z-index:20;background:rgba(11,11,16,.55);-webkit-backd
 .top nav a:hover::after,.top nav a.on::after{transform:scaleX(1)}
 body .hero{background:transparent;color:var(--ink);min-height:calc(100svh - 53px)}
 body .hero .glow{inset:-30% -15% 25%;filter:blur(60px);opacity:.95}
-body .hero h1{font-size:clamp(44px,9vw,92px);font-weight:600;letter-spacing:-.055em;line-height:.98;margin:18px 0 26px;background:linear-gradient(180deg,#fff 30%,#b9bcff 130%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body .hero h1{font-size:clamp(44px,9vw,92px);font-weight:600;letter-spacing:-.055em;line-height:.98;margin:18px 0 26px}
 body .hero p.lead{max-width:38ch;font-size:clamp(15px,2.2vw,18px);line-height:1.55;color:rgba(244,244,245,.66)}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);font:500 12px/1 var(--mono);color:rgba(244,244,245,.75);letter-spacing:.01em}
-.hero .eyebrow i{width:6px;height:6px;border-radius:50%;background:#a5a8ff;box-shadow:0 0 0 0 rgba(165,168,255,.6);animation:ping 2.4s ease-out infinite}
-@keyframes ping{70%{box-shadow:0 0 0 7px rgba(165,168,255,0)}100%{box-shadow:0 0 0 0 rgba(165,168,255,0)}}
-.hero .ctas{display:flex;gap:10px;justify-content:center;margin-top:34px;flex-wrap:wrap}
-.cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);font-weight:500;font-size:14px;color:var(--ink);background:rgba(255,255,255,.04);transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s}
-.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(120px circle at var(--sx,50%) var(--sy,50%),rgba(165,168,255,.28),transparent 70%);opacity:0;transition:opacity .3s}
-.cta:hover{transform:translateY(-2px);border-color:rgba(165,168,255,.5)}
-.cta:hover::before{opacity:1}
-.cta.solid{background:#f4f4f5;color:#0b0b10;border-color:#f4f4f5}
-.cta.solid::before{background:radial-gradient(120px circle at var(--sx,50%) var(--sy,50%),rgba(99,102,241,.35),transparent 70%)}
-.hero .cue{position:absolute;left:50%;bottom:28px;width:1px;height:44px;background:linear-gradient(var(--ink),transparent);opacity:.5;transform-origin:top;animation:cue 2.2s cubic-bezier(.22,1,.36,1) infinite}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 body section.block{background:transparent;border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent) 1;padding:clamp(72px,12vw,120px) 0;counter-increment:sec}
 main{counter-reset:sec}
 body section.block>.wrap>.row>h2{position:sticky;top:76px;align-self:start;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-body section.block>.wrap>.row>h2::before{content:"0" counter(sec) " / ";color:var(--accent)}
 .plist li{position:relative}
 .plist a{position:relative;overflow:hidden;padding:20px 0;border-radius:2px}
-.plist a::before,.stack li::before,.nlist a::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(220px circle at var(--sx,50%) var(--sy,50%),rgba(129,140,248,.16),transparent 70%)}
-.plist a:hover::before,.stack li:hover::before,.nlist a:hover::before{opacity:1}
+.plist a::before,.nlist a::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(220px circle at var(--sx,50%) var(--sy,50%),rgba(96,165,250,.10),transparent 70%)}
+.plist a:hover::before,.nlist a:hover::before{opacity:1}
 .plist .name{font-size:clamp(20px,3.2vw,26px);font-weight:600;letter-spacing:-.035em}
 .plist a:hover{padding-left:12px}
 .plist a:hover .name{color:#fff}
@@ -213,8 +162,6 @@ body section.block>.wrap>.row>h2::before{content:"0" counter(sec) " / ";color:va
 .stack{border-color:var(--line);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .stack li{position:relative;border-color:var(--line);transition:background .3s,color .3s;color:rgba(244,244,245,.75)}
 .stack li:hover{background:rgba(255,255,255,.03);color:#fff}
-.stack svg{transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.stack li:hover svg,.stack li:hover .glyph{transform:translateY(-2px) scale(1.12)}
 .nlist a{position:relative;overflow:hidden}
 .nlist a:hover{padding-left:12px}
 body footer{background:transparent;border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent) 1;padding:clamp(72px,12vw,120px) 0 48px}
@@ -224,14 +171,12 @@ footer .social a:hover{color:#fff;transform:translateY(-2px)}
 body .prose pre{background:rgba(255,255,255,.05);border:1px solid var(--line)}
 body .chips li{border-color:var(--line);border-radius:999px;padding:3px 12px}
 .ph h1{font-weight:600}
-@media (prefers-reduced-motion:reduce){.hero .cue,.hero .eyebrow i{animation:none!important}.pbar{display:none}}
 @media (max-width:639px){body section.block>.wrap>.row>h2{position:static}}
 </style>
     <ViewTransitions />
   </head>
   <body>
     <div class="ambient" aria-hidden="true"></div>
-    <div class="pbar" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap">
