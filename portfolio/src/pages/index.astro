@@ -12,19 +12,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <section class="hero" aria-labelledby="name">
       <div class="glow" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="eyebrow" data-reveal="up"><i></i>Portfolio · 2026</p>
         <h1 id="name" data-reveal="line"><span class="line"><span>Warquah Faiz</span></span></h1>
         <p class="lead" data-reveal="line" style="--d:140ms">
-          <span class="line"><span>Software Dev in India, Odisha</span></span>
-          <span class="line"><span style="--l:1">Building the things that make your life easier and better</span></span>
-          <span class="line"><span style="--l:2">Leading team origin logic</span></span>
+          <span class="line"><span>Software developer from Odisha, India</span></span>
+          <span class="line"><span style="--l:1">I build apps that make everyday life easier</span></span>
+          <span class="line"><span style="--l:2">I lead Team Origin Logic</span></span>
         </p>
-        <div class="ctas" data-reveal="up" style="--d:320ms">
-          <a class="cta solid" href="#projects">View projects <span aria-hidden="true">→</span></a>
-          <a class="cta" href="mailto:warquah.dev@proton.me">Get in touch</a>
-        </div>
       </div>
-      <span class="cue" aria-hidden="true"></span>
     </section>
 
     <section class="block" id="projects" aria-labelledby="projects-h">
@@ -32,7 +26,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <h2 id="projects-h" data-reveal="up">Projects</h2>
         <ul class="plist">
           {projects.map((p, i) => (
-            <li data-reveal="up">
+            <li>
               <a href={`/projects/${p.slug}/`} aria-label={`${p.name}, ${p.kind}`}>
                 <span class="mono tnum">{pad(i + 1)}</span>
                 <span class="name" transition:name={`name-${p.slug}`}>{p.name}</span>
@@ -47,10 +41,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <section class="block" id="stack" aria-labelledby="stack-h">
       <div class="wrap row">
-        <h2 id="stack-h" data-reveal="up">My tech stack</h2>
+        <h2 id="stack-h" data-reveal="up">Stack</h2>
         <ul class="stack">
           {stack.map((t) => (
-            <li data-reveal="up">
+            <li>
               {t.path ? (
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={t.path} /></svg>
               ) : t.name === 'SQL' ? (
@@ -71,7 +65,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <h2 id="notes-h" data-reveal="up">Notes</h2>
         <ul class="nlist">
           {notes.map((n) => (
-            <li data-reveal="up"><a href={`/notes/${n.slug}/`}><span>{n.data.title}</span><span class="mono tnum">{n.data.date.toISOString().slice(0, 10)}</span></a></li>
+            <li><a href={`/notes/${n.slug}/`}><span>{n.data.title}</span><span class="mono tnum">{n.data.date.toISOString().slice(0, 10)}</span></a></li>
           ))}
         </ul>
       </div>
