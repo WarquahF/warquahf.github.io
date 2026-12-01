@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import '../styles/3-motion.css';
+import { ViewTransitions } from 'astro:transitions';
+
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; publishedTime?: string }
+const {
+  title = 'Warquah Faiz · Software Developer',
+  description = 'Warquah Faiz builds Blink, an agent harness for macOS, Windows and Linux, and other local-first software.',
+  type = 'website',
+  publishedTime,
+} = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : '';
+const graph: Record<string, unknown>[] = [
+  { '@type': 'Person', '@id': 'https://warquahf.github.io/#person', name: 'Warquah Faiz', url: 'https://warquahf.github.io/', email: 'mailto:warquah.dev@proton.me', sameAs: ['https://github.com/WarquahF', 'https://x.com/warquah35', 'https://www.instagram.com/warquahfaiz'] },
+  { '@type': 'WebSite', '@id': 'https://warquahf.github.io/#site', url: 'https://warquahf.github.io/', name: 'Warquah Faiz', author: { '@id': 'https://warquahf.github.io/#person' } },
+];
+if (type === 'article') graph.push({ '@type': 'BlogPosting', headline: title.replace(/ · Notes$/, ''), description, url: canonical, ...(publishedTime ? { datePublished: publishedTime } : {}), author: { '@id': 'https://warquahf.github.io/#person' } });
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:image" content="https://warquahf.github.io/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={jsonLd} />
+    <script is:inline defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+    <script is:inline>
+/* Scroll feel: Lenis smooth wheel (desktop) + IntersectionObserver reveals, leonlin.de-style.
+   Reduced motion or coarse pointer: native scroll, content always visible. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = window.matchMedia('(pointer: fine)');
+  var lenis = null;
+  var observers = [];
+
+  function init() {
+    document.documentElement.classList.add('reveal');
+
+    if (window.Lenis && fine.matches && !reduce.matches) {
+      lenis = new window.Lenis({ lerp: 0.11, anchors: true, autoRaf: true });
+      window.__lenis = lenis;
+    }
+
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        var b = 0;
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.style.setProperty('--b', String(Math.min(b++, 3)));
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px 12% 0px', threshold: 0.05 });
+      items.forEach(function (el) { io.observe(el); });
+      observers.push(io);
+
+      var links = Array.prototype.slice.call(document.querySelectorAll('.top nav a'));
+      var secs = Array.prototype.slice.call(document.querySelectorAll('section.block[id]'));
+      if (links.length && secs.length) {
+        var navIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            links.forEach(function (a) {
+              a.classList.toggle('on', a.getAttribute('href') === '/#' + en.target.id);
+            });
+          });
+        }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+        secs.forEach(function (s) { navIO.observe(s); });
+        observers.push(navIO);
+      }
+    } else {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+    }
+  }
+
+  function teardown() {
+    if (lenis) { lenis.destroy(); lenis = null; window.__lenis = null; }
+    observers.forEach(function (o) { o.disconnect(); });
+    observers = [];
+  }
+
+  document.addEventListener('focusin', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-reveal]') : null;
+    if (t) t.classList.add('is-in');
+  });
+
+  function boot() {
+    teardown();
+    init();
+  }
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', teardown);
+  if (!document.documentElement.classList.contains('reveal')) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+    else boot();
+  }
+})();
+
+    </script>
+    <style is:global>
+/* texture: barely-there paper grain + faint dot grid on the hero */
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(17,17,16,.12) 0.7px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);mask-image:linear-gradient(to bottom,#000 0%,transparent 85%)}
+.hero .wrap{position:relative}
+</style>
+    <ViewTransitions />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Warquah Faiz, home">Warquah Faiz</a>
+        <nav aria-label="Main">
+          <a href="/#projects">Projects</a>
+          <a href="/#stack">Stack</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer>
+      <div class="wrap">
+        <div class="row">
+          <span class="mono" data-reveal="up">Contact</span>
+          <div data-reveal="up">
+            <p class="lead">Leading <a href="https://x.com/TeamOriginLogic" target="_blank" rel="noopener noreferrer">Team Origin Logic<span aria-hidden="true"> ↗</span></a></p>
+            <p class="social">
+              <a href="mailto:warquah.dev@proton.me">Email</a>
+              <a href="https://github.com/WarquahF" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://x.com/warquah35" target="_blank" rel="noopener noreferrer">X</a>
+              <a href="https://instagram.com/warquahfaiz" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
